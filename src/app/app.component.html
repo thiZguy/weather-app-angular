@@ -1,0 +1,17 @@
+<header>
+  <h1>{{ title }}</h1>
+</header>
+
+<main>
+  <nav class="tabs">
+    <ul>
+      <li *ngFor="let city of cities" 
+          (click)="selectCity(city)"
+          [class.active]="city === selectedCity">
+        {{ city | uppercase }}
+      </li>
+    </ul>
+  </nav>
+
+  <app-weather-display [city]="selectedCity"></app-weather-display>
+</main>
